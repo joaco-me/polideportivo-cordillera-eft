@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="560.0" spacing="14.0" styleClass="form-root"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.cordillera.voley.controller.ReservaFormController">
+
+    <padding>
+        <Insets top="20.0" right="24.0" bottom="20.0" left="24.0" />
+    </padding>
+
+    <Label fx:id="lblTituloForm" styleClass="form-title" text="Registrar Reserva de Cancha" />
+
+    <GridPane hgap="12.0" vgap="10.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="145.0" prefWidth="150.0" />
+            <ColumnConstraints hgrow="ALWAYS" prefWidth="350.0" />
+        </columnConstraints>
+
+        <Label styleClass="field-label" text="Codigo (VB-0000):" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+        <TextField fx:id="txtCodigo" promptText="Ej: VB-0012" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+        <Label styleClass="field-label" text="Tipo de reserva:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+        <ComboBox fx:id="cmbTipo" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+        <Label styleClass="field-label" text="Equipo:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+        <HBox spacing="8.0" GridPane.rowIndex="2" GridPane.columnIndex="1">
+            <ComboBox fx:id="cmbEquipo" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnNuevoEquipo" onAction="#handleNuevoEquipo" styleClass="btn-secondary" text="+ Equipo" />
+        </HBox>
+
+        <Label styleClass="field-label" text="Fecha:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+        <DatePicker fx:id="dpFecha" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+
+        <Label styleClass="field-label" text="Hora inicio (HH:mm):" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+        <TextField fx:id="txtHoraInicio" promptText="Ej: 18:30" GridPane.rowIndex="4" GridPane.columnIndex="1" />
+
+        <Label styleClass="field-label" text="Duracion (1 a 6 hrs):" GridPane.rowIndex="5" GridPane.columnIndex="0" />
+        <TextField fx:id="txtDuracion" promptText="1 - 6" GridPane.rowIndex="5" GridPane.columnIndex="1" />
+
+        <Label styleClass="field-label" text="Estado:" GridPane.rowIndex="6" GridPane.columnIndex="0" />
+        <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="1" />
+    </GridPane>
+
+    <Separator />
+
+    <Label styleClass="section-title" text="Datos propios del tipo seleccionado" />
+
+    <VBox fx:id="boxEntrenamiento" spacing="6.0" styleClass="subtype-box">
+        <Label styleClass="subtype-title" text="Entrenamiento" />
+        <GridPane hgap="12.0" vgap="8.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="145.0" prefWidth="150.0" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+            <Label text="Jugadores (6 a 24):" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+            <TextField fx:id="txtJugadores" promptText="6 - 24" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+            <Label text="Nivel del grupo:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+            <ComboBox fx:id="cmbNivel" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+        </GridPane>
+    </VBox>
+
+    <VBox fx:id="boxPartido" spacing="6.0" styleClass="subtype-box">
+        <Label styleClass="subtype-title" text="Partido Amistoso" />
+        <GridPane hgap="12.0" vgap="8.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="145.0" prefWidth="150.0" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+            <Label text="Categoria:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+            <ComboBox fx:id="cmbCategoria" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+            <Label text="Sets a disputar:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+            <ComboBox fx:id="cmbSets" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+        </GridPane>
+    </VBox>
+
+    <VBox fx:id="boxTorneo" spacing="6.0" styleClass="subtype-box">
+        <Label styleClass="subtype-title" text="Torneo" />
+        <GridPane hgap="12.0" vgap="8.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="145.0" prefWidth="150.0" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+            <Label text="Equipos inscritos (4 a 16):" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+            <TextField fx:id="txtEquiposInscritos" promptText="4 - 16" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+            <Label text="Canchas utilizadas (1 a 4):" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+            <TextField fx:id="txtCanchas" promptText="1 - 4" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+        </GridPane>
+    </VBox>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Region HBox.hgrow="ALWAYS" />
+        <Button fx:id="btnCancelar" onAction="#handleCancelar" styleClass="btn-secondary" text="Cancelar" />
+        <Button fx:id="btnGuardar" onAction="#handleGuardar" styleClass="btn-primary" text="Guardar Reserva" />
+    </HBox>
+</VBox>
