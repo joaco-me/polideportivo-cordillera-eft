@@ -104,4 +104,5 @@ public class EquipoDAOImpl implements EquipoDAO {
                 rs.getString("telefono")
         );
     }
+
 }
